@@ -29,6 +29,21 @@ A professional WooCommerce payment reminder plugin for WordPress.
 4. Configure your settings.
 5. Save changes.
 
+## Structure 
+
+sr-email-reminder/
+│
+├── .gitignore          ✅
+├── README.md           ✅
+├── CHANGELOG.md        ✅
+├── LICENSE             ✅
+├── email-template.php
+├── functions.php
+├── hooks.php
+├── settings-page.php
+└── sr-email-reminder.php
+
+
 ## How It Works
 
 1. Customer places an order.
