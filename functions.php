@@ -15,7 +15,11 @@ function srem_schedule_email($order_id)
     }
 
     // Delay Minutes
-    $delay = (int) get_option('srem_delay', 30);
+    $delay = (int) get_option('srem_delay');
+
+    if ($delay <= 0) {
+        return;
+    }
 
     // Event Time
     $schedule_time = time() + ($delay * MINUTE_IN_SECONDS);
@@ -57,8 +61,8 @@ function srem_send_reminder_email_callback($order_id)
 
     
     // Customer Email
-  //  $to = $order->get_billing_email();
-    $to = 'shohelranaweb0@gmail.com';
+    $to = $order->get_billing_email();
+   // $to = 'shohelranaweb0@gmail.com';
 
     if (empty($to)) {
      return;
